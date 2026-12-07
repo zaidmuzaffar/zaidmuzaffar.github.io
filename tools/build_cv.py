@@ -35,7 +35,7 @@ header {{ text-align: center; padding-bottom: 8px; border-bottom: 2px solid #0B6
 h1 {{ margin: 0; font-size: 22pt; letter-spacing: 1px; color: #0E2A3B; font-weight: 800; }}
 .title {{ margin: 2px 0 6px; font-size: 11pt; color: #0B6E8F; font-weight: 600; }}
 .contact {{ font-size: 8.8pt; color: #3a4754; line-height: 1.6; }}
-h2 {{ margin: 11px 0 5px; padding-bottom: 3px; font-size: 10.2pt; letter-spacing: 1.6px; text-transform: uppercase; color: #0E2A3B; border-bottom: 1px solid #c9d6de; font-weight: 800; break-after: avoid; }}
+h2 {{ margin: 10px 0 5px; padding-bottom: 3px; font-size: 10.2pt; letter-spacing: 1.6px; text-transform: uppercase; color: #0E2A3B; border-bottom: 1px solid #c9d6de; font-weight: 800; break-after: avoid; }}
 p {{ margin: 0 0 4px; }}
 .item {{ margin-bottom: 8px; break-inside: avoid; }}
 .row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }}
@@ -43,7 +43,7 @@ p {{ margin: 0 0 4px; }}
 .date {{ font-size: 8.8pt; color: #5b6b78; white-space: nowrap; }}
 .sub {{ font-size: 9pt; color: #0B6E8F; font-weight: 600; margin-bottom: 2px; }}
 ul {{ margin: 2px 0 0; padding-left: 15px; }}
-li {{ margin-bottom: 1.5px; }}
+li {{ margin-bottom: 1px; }}
 .tech {{ font-size: 8.9pt; color: #3a4754; margin-top: 2px; }}
 .tech b {{ color: #1d2733; }}
 .skills {{ display: grid; grid-template-columns: 150px 1fr; gap: 3px 10px; }}
@@ -57,7 +57,7 @@ li {{ margin-bottom: 1.5px; }}
 </header>
 
 <h2>Profile</h2>
-<p>Computer Science graduate focused on cloud engineering and DevOps. Completed a 160-hour Cloud &amp; DevOps internship with an overall rating of Excellent, and now building ShopOps: a production-style platform that takes a web service from laptop to Kubernetes with CI security scanning, Terraform on AWS, Helm, GitOps with Argo CD and Prometheus/Grafana monitoring, at zero cost. Also built and deployed a live Firebase web application that my family's hardware business uses every day. Looking for a Cloud / DevOps role to automate deployment pipelines and run reliable, scalable infrastructure.</p>
+<p>Computer Science graduate focused on cloud engineering and DevOps. Completed a 160-hour Cloud &amp; DevOps internship with an overall rating of Excellent, and built ShopOps: a production-style platform that takes a web service from laptop to Kubernetes with CI security scanning, Terraform on AWS, Helm, GitOps with Argo CD and Prometheus/Grafana monitoring, then runs it like production with Slack alerts, a runbook and a game day, at zero cost. Also built and deployed a live Firebase web application that my family's hardware business uses every day. Looking for a Cloud / DevOps role to automate deployment pipelines and run reliable, scalable infrastructure.</p>
 
 <h2>Experience</h2>
 <div class="item">
@@ -77,23 +77,24 @@ li {{ margin-bottom: 1.5px; }}
   <b>CI/CD &amp; Automation</b><span>GitHub Actions · CI/CD pipelines · Trivy image scanning · GitHub OIDC · Git &amp; GitHub · Bash / shell scripting · Zenhub · Agile / Scrum</span>
   <b>Containers &amp; Kubernetes</b><span>Docker (multi-stage, non-root) · Docker Compose · Kubernetes (k3d/k3s, Minikube, kubectl) · Helm · Argo CD (GitOps) · HPA autoscaling</span>
   <b>IaC &amp; Cloud</b><span>Terraform (S3 remote state with locking) · AWS (IAM, VPC, EC2, S3, Route 53, Budgets) · Firebase (Hosting, Firestore, Authentication, App Check)</span>
-  <b>Observability</b><span>Prometheus · Grafana · PromQL alert rules · RED metrics · structured JSON logs</span>
-  <b>Systems</b><span>Linux administration · process management · networking (subnets, routing, DNS) · SSH · environment configuration</span>
+  <b>Observability</b><span>Prometheus · Grafana · Alertmanager · PromQL alert rules · RED metrics · JSON logs</span>
+  <b>Systems &amp; Ops</b><span>Linux administration · process management · networking (subnets, routing, DNS) · SSH · environment configuration · runbooks · postmortems · game days</span>
   <b>Web &amp; Data</b><span>JavaScript · HTML/CSS · React.js · Node.js · Express · REST APIs · PostgreSQL · MongoDB · MySQL · Cloud Firestore</span>
   <b>AI &amp; Mobile</b><span>Google Gemini API (function calling) · Ollama · TensorFlow Lite · Python · Flutter (Dart)</span>
 </div>
 
 <h2>Projects</h2>
 <div class="item">
-  <div class="row"><b>ShopOps Platform – Production DevOps Pipeline (7 of 8 phases done)</b><span class="date">Nov 2026 – Present</span></div>
+  <div class="row"><b>ShopOps Platform – Production DevOps Pipeline (all 8 phases done)</b><span class="date">Nov 2026 – Present</span></div>
   <ul>
-    <li>Taking a Node.js and PostgreSQL inventory service from laptop to production in eight phases, planned like company work (ticket PLAT-101) on a zero-cost budget.</li>
+    <li>Took a Node.js/PostgreSQL service from laptop to production as company-style work (PLAT-101) at zero cost.</li>
     <li><b>CI:</b> GitHub Actions runs the tests, builds multi-stage non-root images and blocks fixable HIGH/CRITICAL vulnerabilities with Trivy; images are pushed to GHCR only from main.</li>
     <li><b>Terraform on AWS:</b> two-zone VPC without a NAT gateway, tiered security groups, S3 remote state with locking, budget alerts, and GitHub OIDC instead of stored keys.</li>
     <li><b>Kubernetes:</b> Helm chart with probes, resource limits, autoscaling (2–5 pods) and disruption budgets, deployed by Argo CD with automatic sync and self-healing.</li>
     <li><b>Monitoring and hardening:</b> Prometheus metrics, a Grafana dashboard and alerts; daily backups with a restore test, Sealed Secrets, TLS via cert-manager, k6 load tests (50 req/s, 0 errors, p95 8 ms).</li>
+    <li><b>Operations:</b> Slack alerts linked to a runbook, a blameless postmortem, and a game day of five experiments that found 17 issues, including a database outage that was caught only because the API crashed.</li>
   </ul>
-  <div class="tech"><b>Tech:</b> Node.js, PostgreSQL, Docker, GitHub Actions, Trivy, Terraform, AWS, Kubernetes (k3d), Helm, Argo CD, Prometheus, Grafana, cert-manager, k6 &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/shopops-platform">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/shopops-platform.html">Case study</a></div>
+  <div class="tech"><b>Tech:</b> Node.js, PostgreSQL, Docker, GitHub Actions, Trivy, Terraform, AWS, Kubernetes (k3d), Helm, Argo CD, Prometheus, Grafana, Alertmanager, Slack, cert-manager, k6 &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/shopops-platform">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/shopops-platform.html">Case study</a></div>
 </div>
 <div class="item">
   <div class="row"><b>Star Pump House – Shop Management System (Live)</b><span class="date">Sep 2026 – Oct 2026</span></div>

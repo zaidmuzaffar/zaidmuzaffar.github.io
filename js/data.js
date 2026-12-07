@@ -96,10 +96,10 @@ window.SITE = {
   ],
   projects: [
     {
-      title: 'ShopOps Platform — Production DevOps Pipeline', status: 'build', statusText: 'IN BUILD · 7/8', cats: ['cloud'],
-      desc: 'A DevOps project run like real company work (ticket PLAT-101): an inventory API and PostgreSQL taken from laptop to production in eight phases, on a $0 budget. Done: Docker, CI with Trivy, Terraform on AWS with OIDC, Kubernetes with Helm and autoscaling, Argo CD GitOps, Prometheus/Grafana, tested backups, Sealed Secrets, TLS and k6 load tests.',
+      title: 'ShopOps Platform — Production DevOps Pipeline', status: 'done', statusText: 'DONE · 8/8', cats: ['cloud'],
+      desc: 'A DevOps project run like real company work (ticket PLAT-101): an inventory API and PostgreSQL taken from laptop to production in eight phases, on a $0 budget. Docker, CI with Trivy, Terraform on AWS with OIDC, Kubernetes with Helm, Argo CD GitOps, Prometheus/Grafana, tested backups, Sealed Secrets and TLS, then run like production: Slack alerts, a runbook, a postmortem and a game day.',
 
-      stack: 'Node.js · PostgreSQL · Docker · GitHub Actions · Trivy · Terraform · AWS · Kubernetes · Helm · Argo CD · Prometheus · Grafana · cert-manager · k6',
+      stack: 'Node.js · PostgreSQL · Docker · GitHub Actions · Trivy · Terraform · AWS · Kubernetes · Helm · Argo CD · Prometheus · Grafana · Alertmanager · cert-manager · k6',
       links: [
         { label: 'Case study →', href: 'projects/shopops-platform.html', main: true },
         { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/shopops-platform' },

@@ -83,13 +83,14 @@ REPO = 'https://github.com/zaidmuzaffar/shopops-platform'
 SHOPOPS = dict(
     file='shopops-platform.html',
     title='ShopOps Platform',
-    kicker='CASE STUDY 01 · CLOUD &amp; DEVOPS · IN BUILD · 7/8',
+    kicker='CASE STUDY 01 · CLOUD &amp; DEVOPS · DONE · 8/8',
     h1='ShopOps Platform<br><span style="color:var(--accent)">From laptop to production, the DevOps way</span>',
-    lead='A small inventory service taken through the whole path a real team uses to ship software: containers, a CI pipeline with security scanning, infrastructure as code, Kubernetes, GitOps, monitoring and hardening. Planned as company ticket PLAT-101 and built phase by phase on a zero-cost budget. Seven of the eight phases are done.',
-    meta=[('ROLE', 'Sole engineer: app, containers, pipeline, infrastructure'), ('TICKET', 'PLAT-101 · 8 phases'),
-          ('DONE', 'Phase 0 → 7: app, Docker, CI, Terraform, Kubernetes, GitOps, monitoring, hardening'),
-          ('NEXT', 'Runbook · game day · postmortem · cost report'), ('BUDGET', '$0 — free tools and free tiers only')],
-    links=[btn(REPO, 'Source code ↗', True), btn(REPO + '/actions', 'Pipeline runs ↗'),
+    lead='A small inventory service taken through the whole path a real team uses to ship and run software: containers, a CI pipeline with security scanning, infrastructure as code, Kubernetes, GitOps, monitoring, hardening and operations. Planned as company ticket PLAT-101 and built phase by phase on a zero-cost budget. All eight phases are done, ending with a game day in which I broke it on purpose to test the alerts and the runbook.',
+    meta=[('ROLE', 'Sole engineer: app, containers, pipeline, infrastructure, operations'), ('TICKET', 'PLAT-101 · 8 phases'),
+          ('DONE', 'Phase 0 → 8: app, Docker, CI, Terraform, Kubernetes, GitOps, monitoring, hardening, operations'),
+          ('NEXT', 'One budget-capped week on AWS before March 2027, then terraform destroy'), ('BUDGET', '$0 paid — free tools, free tiers and AWS credits')],
+    links=[btn(REPO, 'Source code ↗', True), btn(REPO + '/blob/main/docs/architecture.md', 'Architecture ↗'),
+           btn(REPO + '/blob/main/docs/game-days/2026-12-05.md', 'Game day report ↗'), btn(REPO + '/actions', 'Pipeline runs ↗'),
            btn(REPO + '/tree/main/k8s/helm/shopops', 'Helm chart ↗'), btn(REPO + '/tree/main/infra', 'Terraform ↗')],
     next=('star-pump-house.html', 'Star Pump House — Shop Management System'),
     sections=[
@@ -112,7 +113,14 @@ SHOPOPS = dict(
             ('Argo CD', 'Syncs the Helm chart from main'),
             ('Cluster', 'Matches Git'),
         ]) + '''
-<p>Nobody runs <code>kubectl apply</code> or <code>helm upgrade</code> by hand. In this local setup the images are built on my machine and loaded into the cluster; the production values point at the images the pipeline publishes to GHCR.</p>'''),
+<p>Nobody runs <code>kubectl apply</code> or <code>helm upgrade</code> by hand. In this local setup the images are built on my machine and loaded into the cluster; the production values point at the images the pipeline publishes to GHCR.</p>
+<h3>How a problem reaches my phone</h3>''' + flow([
+            ('Prometheus', 'Six ShopOps alert rules'),
+            ('Alertmanager', 'Groups and routes them'),
+            ('Slack #alerts', 'FIRING and RESOLVED'),
+            ('Runbook', 'Each message links to its fix'),
+        ]) + '''
+<p>Alerts that fire together arrive as one Slack message after 30 seconds, and RESOLVED follows within 5 minutes of the fix. The game day timed this path: Slack within 4 minutes of every break. The <a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/architecture.md">architecture document</a> has a diagram of every part, where secrets live and why each choice was made.</p>'''),
         ('phases', 'Roadmap', table(
             ['Phase', 'What it delivers', 'Status'],
             [['0 · Application', 'Node.js API with 12-factor config, liveness and readiness endpoints, graceful SIGTERM shutdown, JSON logs, automated tests', '✅ Done'],
@@ -123,7 +131,7 @@ SHOPOPS = dict(
              ['5 · GitOps', 'Argo CD deploys the chart from Git with automatic sync, pruning and self-healing', '✅ Done'],
              ['6 · Observability', 'Prometheus metrics from the API, a Grafana dashboard and three alert rules', '✅ Done'],
              ['7 · Hardening', 'Daily backups with a restore test, Sealed Secrets, TLS with cert-manager, a k6 load test with pass/fail thresholds', '✅ Done'],
-             ['8 · Operations', 'Runbook, game day, postmortem and final documentation', 'Next']])),
+             ['8 · Operations', 'Alerts to Slack, a runbook, an incident postmortem, a game day, a cost report and an architecture document', '✅ Done']])),
         ('containers', 'Phase 1 — Containers', features([
             ('Multi-stage build', 'Separate stages install dependencies, run the tests and build a small runtime image that holds only what the app needs.'),
             ('Layer caching', 'Dependency files are copied before the source, so <code>npm ci</code> only re-runs when dependencies change.'),
@@ -174,7 +182,7 @@ SHOPOPS = dict(
             ('Monitoring as code', 'The scrape target, the alert rules and the dashboard ship inside the Helm chart, so Argo CD deploys them with the app. Nothing is set up by clicking in a UI.'),
             ('Three alerts', 'API unreachable for 2 minutes · more than 5% of requests failing for 5 minutes · p95 latency above 500 ms for 10 minutes.'),
             ('Tested', 'Five new tests check the output format, the counting and the route grouping. With the earlier ones that makes eleven, and they now also run inside the image build.'),
-            ('Light enough for a laptop', 'Prometheus keeps two days of data and Alertmanager is off until there is a notification channel, so the whole stack runs next to the app.'),
+            ('Light enough for a laptop', 'Prometheus keeps two days of data and Alertmanager stayed off until Phase 8 gave it a channel, so the whole stack runs next to the app.'),
         ]) + '''
 <figure class="shot"><img src="../assets/shopops/grafana-dashboard.jpg" alt="Grafana dashboard for the ShopOps API with request rate, error rate, p95 latency, running version, requests by route and status code, latency percentiles and the number of API pods" loading="lazy"><figcaption>Grafana: the API dashboard during a test. 0% errors, p95 under 5 ms, and the autoscaler adding a third pod during a burst at 14:03.</figcaption></figure>
 <figure class="shot"><img src="../assets/shopops/alert-rules.jpg" alt="Grafana alert list showing the four ShopOps alert rules, all in the Normal state" loading="lazy"><figcaption>The alert rules, loaded from the Helm chart, all Normal: the three from this phase and the backup alert added in Phase 7.</figcaption></figure>
@@ -192,6 +200,27 @@ SHOPOPS = dict(
 <p><b>Result:</b> the final run sent 7,460 requests in 2.5 minutes, about 50 per second, and not one failed. p95 was 8.16 ms in k6 but 4.78 ms in Grafana: k6 times each request from my Mac, through Docker, the k3d load balancer, Traefik and nginx, while the API's histogram only sees the time spent inside the app. Two API pods were enough. CPU peaked at about 0.022 cores per pod, below the 0.03 the autoscaler aims for, so it kept two; in the first run it had briefly added a third.</p>
 <figure class="shot"><img src="../assets/shopops/k6-summary.jpg" alt="k6 summary: all three thresholds passed, 7,460 requests at about 50 per second, 0 failed, p95 8.16 ms" loading="lazy"><figcaption>k6 after 2.5 minutes of shoppers and staff at the same time: 7,460 requests, none failed, p95 8.16 ms.</figcaption></figure>
 <figure class="shot"><img src="../assets/shopops/grafana-load-test.jpg" alt="Grafana dashboard during the load test: traffic climbing on the right, 0% errors, p95 4.78 ms and two API pods throughout" loading="lazy"><figcaption>The same run in Grafana: the climb on the right, 0% errors, p95 under 5 ms and two pods the whole time.</figcaption></figure>'''),
+        ('operations', 'Phase 8 — Operations', '''
+<p>The first seven phases built the platform. Phase 8 is about running it: an alert has to reach a person, that person needs written steps, an incident gets a postmortem, and none of it counts until it has been tested by breaking things on purpose.</p>''' + features([
+            ('Alerts on my phone', 'Alertmanager posts the ShopOps alerts and any failed job to a Slack channel: red when they fire, green when they are resolved. The webhook URL is a Sealed Secret, so it sits in Git only as ciphertext. Telegram was the first plan, but it is blocked in Pakistan.'),
+            ('A runbook for every alert', 'One section per alert: what it means, what to check first and how to fix it. It also covers the jobs done by hand: running a backup, testing a restore, restoring the live database and silencing alerts during planned work.'),
+            ('A blameless postmortem', 'When the daily backup did not start on 25 November, I wrote it up the way a company would: timeline, investigation, root cause and action items (see below).'),
+            ('A game day', 'Five experiments in one morning: a pod killed under load, the API stopped, the database stopped twice (before and after the fixes) and deleted data restored. 17 findings; 16 are closed.'),
+            ('A cost report', 'Every account checked: AWS used $5.30 of free credits since September and nothing was paid. Most of it went to disks from an earlier course, in a region ShopOps never used. They are deleted now.'),
+            ('An architecture document', 'One page with a diagram of every part, how a change and a request travel, where the secrets live, the design decisions and what changes in the cloud week.'),
+        ]) + '''
+<h3>Game day: one alert was hiding another</h3>
+<p>Stopping the database showed the most important problem of the whole project. The API crashed into CrashLoopBackOff, and the only alert that fired, fired <em>because</em> of the crash. Fixing the crash alone would have made every database outage silent. The runbook made it worse: it sent me to <code>git revert</code>, the wrong fix for a database that is down. So the fix had three parts: the API now survives a lost connection and keeps retrying, a new <code>ShopOpsDatabaseDown</code> alert watches the database itself, and the API alert now asks whether any pod is ready to serve, not only whether Prometheus can reach one. All of it was written, deployed and tested again the same day.</p>''' + table(
+            ['Database stopped', 'Before the fixes', 'After the fixes'],
+            [['API restarts', '6 per pod', '0'],
+             ['The API during the outage', 'CrashLoopBackOff', 'Running, not ready'],
+             ['Slack', 'One alert, only because of the crash', 'Two alerts: the API and the database'],
+             ['Runbook', 'Sent me to <code>git revert</code>', 'The first row of the right section is the fix'],
+             ['API ready after the database', '5 s and 90 s', '1 s and 2 s'],
+             ['Shop unavailable for', '6 min 28 s', '4 min 9 s']]) + '''
+<p>The other experiments went as planned or close to it. Deleting an API pod while k6 sent about 20 requests per second failed 0 of 1,780 requests. With the API scaled to zero, Slack rang after about 4 minutes and RESOLVED came 5 minutes after the fix, but the runbook had no row for "no pods at all"; it has one now. After I deleted every product, the runbook's restore brought the data back in 2½ minutes. It also found a trap: the example dump name in the command was a real file, so running it unchanged restored an older dump without a warning. The example is now <code>CHANGE-ME.dump</code>, which makes the restore stop.</p>
+<h3>What it costs</h3>
+<p>Nothing has been paid. GitHub, Slack and the laptop cluster are free, and AWS charged $5.30 since September, all of it covered by the Free plan's credits. Almost all of that was storage nobody used: three stopped EC2 instances from an earlier course still held 24 GB of disks in a region ShopOps never used. Cost Explorer grouped by usage type showed the line, a scan of every region found the instances, and they were deleted with their disks. For comparison, the same platform on managed AWS services (EKS, two nodes, RDS, a load balancer, a NAT gateway and public IPs) would cost a company about $285 a month. The cloud week, one week on a single EC2 instance before the Free plan ends in March 2027, is estimated at $17.50 of credits.</p>'''),
         ('incidents', 'What went wrong, and how I fixed it', '''
 <h3>The scanner blocked my first pull request</h3>
 <p>Both image builds failed on the first pipeline run: Trivy found <strong>high-severity vulnerabilities in zlib</strong> inside the base images, with fixed versions already available. I upgraded OS packages during the build, moved Nginx to the maintained stable image and removed <code>npm</code> and <code>corepack</code> from the API runtime image, which the running app never uses. The next run passed. The problem was caught before merge, not in production.</p>
@@ -206,7 +235,14 @@ SHOPOPS = dict(
 <h3>My load generator ran out of ports</h3>
 <p>To test the autoscaler I fired requests in a tight loop from a busybox pod. After a while every request failed with <em>Cannot assign requested address</em>: a closed connection keeps its local port reserved for a while, and the loop used them up faster than they came back. A short pause between requests fixed it, and in Phase 7 k6, which reuses connections, replaced the loop.</p>
 <h3>The load test tripped over itself</h3>
-<p>The first full k6 run passed its thresholds but reported 17 failed checks out of 7,460 requests, all of them 404s. Shoppers had opened products that the staff scenario had created and deleted a moment earlier. A 404 is the right answer for a product that no longer exists, so the shop was fine; the test was not. Shoppers now skip the test's own products, and the next run had no failures.</p>'''),
+<p>The first full k6 run passed its thresholds but reported 17 failed checks out of 7,460 requests, all of them 404s. Shoppers had opened products that the staff scenario had created and deleted a moment earlier. A 404 is the right answer for a product that no longer exists, so the shop was fine; the test was not. Shoppers now skip the test's own products, and the next run had no failures.</p>
+<h3>The backup that waited for the laptop</h3>
+<p>On 25 November the daily backup did not start, and nothing logged an error. The <code>ShopOpsBackupMissing</code> alert went to Pending 26 hours after the last good backup, and I saw it only because Grafana happened to be open. The CronJob controller was healthy but still waiting for its own timer: the cluster runs on my laptop, and that timer counts only the time the laptop is awake. A small change to the CronJob made the controller look again, and the backup ran. Four of the postmortem's five action items are done: the backup waits for the database before it starts, alerts reach Slack, the runbook explains how to tell a late backup from a failed one, and a new <code>ShopOpsBackupLate</code> alert fires an hour after a missed start instead of after 26 hours.</p>
+<figure class="shot"><img src="../assets/shopops/backup-alert-pending.jpg" alt="Grafana alert list: three ShopOps API alerts Normal and ShopOpsBackupMissing Pending" loading="lazy"><figcaption>The only sign that the backup had not run: <code>ShopOpsBackupMissing</code> in Pending.</figcaption></figure>
+<h3>A page at 05:07 for an API that was fine</h3>
+<p>On the morning of the game day, Slack received <code>FIRING: ShopOpsApiUnavailable</code> at 05:07 while the laptop was asleep. Prometheus keeps two days of data, so I replayed the night: the cluster had run only in short bursts whenever the Mac woke for a moment, and every time the API was up. The rule was the problem. Right after a freeze the newest samples are hours old, older than the 5 minutes Prometheus looks back, so <code>absent(up == 1)</code> was true until the first fresh scrape. The rule's fallback is now <code>sum(up{job="api"}) == 0</code>, which is false when the data is old.</p>
+<h3>Argo CD said Degraded, but nothing was broken</h3>
+<p>After the game day, Argo CD kept flipping the app to Degraded for about 15 seconds at a time, while every pod was running. My first query for the broken resource came back empty: Argo CD 3 no longer stores each resource's health in the Application, so the question itself was wrong. Argo CD's events named the autoscaler, the autoscaler's events said <code>Unauthorized</code>, and the k3s log said <code>service account token has expired</code> at the same seconds. The controllers renew their one-hour tokens by a clock that stops while the Mac sleeps, so after a long sleep the first request is refused and the next one, 15 seconds later, works. Cloud nodes do not sleep, so the cluster needed no change, only a note in the runbook. The same search showed that every chart release still restarted the API: Phase 7 had removed the version labels from the database and web pods, but missed the API. Since chart 0.8.2 a new chart version restarts nothing.</p>'''),
         ('decisions', 'Key decisions', table(
             ['Decision', 'Why'],
             [['Plain <code>node:http</code>, one dependency (<code>pg</code>)', 'A small dependency tree is less to patch and less for a scanner to flag.'],
@@ -222,8 +258,12 @@ SHOPOPS = dict(
              ['Official nginx image, made non-root by us', 'nginx-unprivileged is rebuilt once a week; the official image gets each nginx release within about a day.'],
              ['Sealed Secrets for the database password', 'Git stays the single source of truth with no plain-text secret in it, and no paid secret store is needed.'],
              ['cert-manager with a local CA', "Certificates are issued and renewed automatically, with the same Ingress setup Let's Encrypt will use in the cloud."],
-             ['Load-test thresholds equal to the alert', 'p95 under 500 ms means the same thing in the k6 test and in production monitoring.']])),
-        ('learned', 'What I have learned so far', '''
+             ['Load-test thresholds equal to the alert', 'p95 under 500 ms means the same thing in the k6 test and in production monitoring.'],
+             ['Alerts to Slack, each linking to its runbook section', 'Whoever gets the alert sees what broke and where the fix is written, on the phone.'],
+             ['A database alert separate from the API alert', 'Each cause needs its own signal; the game day showed one alert hiding another.'],
+             ['Alert rules that are false when data is missing', 'On a laptop, missing data usually means sleep, not an outage.'],
+             ['Blameless postmortems', 'They look at how the system allowed a failure, which is the part that can be fixed.']])),
+        ('learned', 'What I learned', '''
 <ul><li>"Started" is not "ready" — healthchecks and readiness are what make a system start reliably.</li>
 <li>A container image is only as secure as its base layers; scanning has to run on every change.</li>
 <li>Check that the safety net works: a test stage that silently never runs is worse than none.</li>
@@ -233,8 +273,18 @@ SHOPOPS = dict(
 <li>A backup only counts once it has been restored, so the restore test is part of the backup.</li>
 <li>Base images have their own update rhythm. With a strict scanner, a slow one turns into blocked pull requests.</li>
 <li>When a check fails, look at the test as well as the system: the first load test's failures were the test tripping over itself.</li>
+<li>An alert and a runbook that have never been used are guesses. A game day turns them into measurements.</li>
+<li>Argo CD answers "does the cluster match Git?", not "can people shop?". Only the alerts answer the second question.</li>
+<li>On a laptop, sleep stops clocks: schedules, token renewals and alert timers count only the time it is awake.</li>
+<li>The bill is a metric too. Grouping it by usage type and scanning every region found waste where I was not looking.</li>
 <li>"Free" is a design constraint, not an excuse. It shaped the network, the cluster and the order of the work.</li></ul>'''),
         ('docs', 'Documentation', '''
+<h3>Operations documents</h3>
+<ul><li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/architecture.md">Architecture</a>: a diagram of every part, how changes and requests travel, and the design decisions.</li>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/runbook.md">Runbook</a>: what to do when each alert fires, and how to back up and restore by hand.</li>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/postmortems/2026-11-25-missed-backup.md">Postmortem</a>: the backup that did not start on 25 November.</li>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/game-days/2026-12-05.md">Game day report</a>: five experiments, timed to the second, and the 17 findings.</li>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/cost-report.md">Cost report</a>: what ShopOps costs, where the $5.30 of credits went and what the cloud week will cost.</li></ul>
 <h3>Run it with Docker Compose</h3>
 <ol><li>Clone <code>github.com/zaidmuzaffar/shopops-platform</code> and install Docker.</li>
 <li>Create the secret file: <code>echo "POSTGRES_PASSWORD=yourpassword" &gt; .env</code> (letters and numbers only).</li>
@@ -242,13 +292,14 @@ SHOPOPS = dict(
 <li>Open <code>http://localhost:8080</code>.</li></ol>
 <h3>Run it on Kubernetes</h3>
 <ol><li>Create a local cluster: <code>k3d cluster create shopops --agents 1 -p "8081:80@loadbalancer" -p "8443:443@loadbalancer"</code>.</li>
-<li>Build the images and load them into the cluster: <code>docker build -t shopops-api:0.5.0 app/api</code>, <code>docker build -t shopops-web:local app/web</code>, then <code>k3d image import shopops-api:0.5.0 shopops-web:local -c shopops</code>.</li>
+<li>Build the images and load them into the cluster: <code>docker build -t shopops-api:0.6.0 app/api</code>, <code>docker build -t shopops-web:0.6.0 app/web</code>, then <code>k3d image import shopops-api:0.6.0 shopops-web:0.6.0 -c shopops</code>.</li>
 <li>Install the add-ons with Helm: Sealed Secrets, kube-prometheus-stack (release <code>monitoring</code>) and cert-manager. The exact commands are in the README.</li>
 <li>Seal your own database password with <code>kubeseal --raw</code> and put it into <code>db.sealedPassword</code> in the chart values: a sealed value only opens on the cluster it was sealed for.</li>
+<li>For alerts on your phone, create a Slack incoming webhook, seal its URL the same way and put it into <code>alerting.slack.sealedWebhookURL</code>.</li>
 <li>Install Argo CD and apply <code>argocd/shopops-app.yaml</code>; Argo CD then deploys the chart from <code>main</code>.</li>
 <li>Open <code>https://localhost:8443</code> (HTTP on 8081 redirects there) and run the load test with <code>k6 run loadtest/shopops.js</code>.</li></ol>
 <h3>Repository layout</h3>
-<p><code>app/api</code> — Node.js service, tests and Dockerfile. <code>app/web</code> — UI, Nginx config and Dockerfile. <code>compose.yaml</code> — the local stack. <code>.github/workflows</code> — the CI pipeline. <code>infra/</code> — Terraform for AWS. <code>k8s/base</code> — plain Kubernetes manifests (Kustomize). <code>k8s/helm/shopops</code> — the Helm chart: the app, alert rules, Grafana dashboard, backups, sealed password and TLS. <code>argocd/</code> — the Argo CD application. <code>loadtest/</code> — the k6 load test. <code>docs/</code> — phase notes; the runbook and postmortem arrive in Phase 8.</p>'''),
+<p><code>app/api</code> — Node.js service, tests and Dockerfile. <code>app/web</code> — UI, Nginx config and Dockerfile. <code>compose.yaml</code> — the local stack. <code>.github/workflows</code> — the CI pipeline. <code>infra/</code> — Terraform for AWS. <code>k8s/base</code> — plain Kubernetes manifests (Kustomize). <code>k8s/helm/shopops</code> — the Helm chart: the app, alert rules and their Slack routing, Grafana dashboard, backups, sealed secrets and TLS. <code>argocd/</code> — the Argo CD application. <code>loadtest/</code> — the k6 load test. <code>docs/</code> — the architecture document, runbook, postmortem, game day report, cost report and phase notes.</p>'''),
     ],
 )
 
