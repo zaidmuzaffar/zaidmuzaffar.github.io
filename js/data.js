@@ -127,11 +127,12 @@ window.SITE = {
       ]
     },
     {
-      title: 'Vigil — Fall Detection & Live Location', status: 'build', statusText: 'IN BUILD', cats: ['mobile', 'ai', 'cloud'],
-      desc: 'A safety app for everyone. An on-device neural network detects falls; if you don\'t answer "Are you okay?", your circle gets a full-screen alert with your live location. SOS, invite-link circles and helper tracking with ETA.',
+      title: 'Vigil — Fall Detection & Live Location', status: 'done', statusText: 'DONE', cats: ['mobile', 'ai', 'cloud'],
+      desc: 'A safety app for everyone. An on-device neural network detects falls; if you don\'t answer "Are you okay?", your circle gets a full-screen alert with your live location. Fine-tuning on my own phone recordings cut false alarms about 4× (17.1 → 4.3 per hour). SOS, invite-link circles and helper tracking with ETA.',
       stack: 'Flutter · Firebase · TensorFlow Lite · 1D CNN · Colab',
       links: [
         { label: 'Case study →', href: 'projects/vigil.html', main: true },
+        { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/vigil' },
         { label: 'Project site ↗', href: 'https://vigil-7fa6b.web.app' },
         { label: 'PDF ↓', href: 'docs/Vigil_Case_Study.pdf' }
       ]

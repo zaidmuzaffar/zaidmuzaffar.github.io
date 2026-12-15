@@ -412,12 +412,12 @@ SPH = dict(
 VIGIL = dict(
     file='vigil.html',
     title='Vigil',
-    kicker='CASE STUDY 03 · IN ACTIVE DEVELOPMENT',
+    kicker='CASE STUDY 03 · COMPLETE',
     h1='Vigil<br><span style="color:var(--accent)">Fall detection &amp; live location</span>',
     lead='A free safety app for iPhone and Android. A small neural network on the phone watches for falls; if you don\'t answer "Are you okay?", the people in your circle get a full-screen alert with your live location.',
     meta=[('ROLE', 'Sole developer: app, ML model, backend'), ('PLATFORMS', 'Android & iOS (Flutter)'),
-          ('ML', '1D CNN · SisFall · TensorFlow Lite'), ('BACKEND', 'Firebase Auth · Firestore · Hosting'), ('STATUS', 'Working app · model fine-tuning')],
-    links=[btn('https://vigil-7fa6b.web.app', 'Project site ↗', True), btn('../docs/Vigil_Case_Study.pdf', 'Case study PDF ↓')],
+          ('ML', '1D CNN · SisFall · TensorFlow Lite'), ('BACKEND', 'Firebase Auth · Firestore · Hosting'), ('RESULT', '4× fewer false alarms after fine-tuning')],
+    links=[btn('https://github.com/zaidmuzaffar/vigil', 'Source code ↗', True), btn('https://vigil-7fa6b.web.app', 'Project site ↗'), btn('../docs/Vigil_Case_Study.pdf', 'Case study PDF ↓')],
     next=('voice-assistant.html', '"Mac" — Voice AI Assistant'),
     sections=[
         ('problem', 'The problem', '''
@@ -441,13 +441,30 @@ VIGIL = dict(
         ]) + '''
 <p>The model is evaluated <strong>subject-independently</strong>: people in the test set are never seen in training, which is closer to how it behaves for a new user.</p>
 <p>In the app, inference is wrapped in simple logic that keeps the battery and false alarms down: the model only runs after an <strong>impact above 1.6 g</strong>, checks every <strong>0.5 s</strong>, and has a <strong>60-second cooldown</strong> after an alert.</p>
-<div class="callout brass"><span class="mono">HONEST STATUS</span><p>Lab datasets are recorded with sensors strapped to the body, but a phone sits in a pocket, a hand or a bag. In real use the first model raised false alarms during normal movement, so I built the recorder and a fine-tuning notebook that mixes SisFall with my own phone recordings at a low learning rate. Final evaluation numbers will be published here once the real-device data is complete.</p></div>'''),
+<h3>Closing the gap to real phones</h3>
+<p>Lab datasets are recorded with a sensor strapped to the waist, but a phone sits in a pocket, a hand or a bag. In real use the first model raised false alarms during normal movement. I built a recorder into the app and collected about <strong>50 minutes</strong> of my own labelled data (normal days, walking, stairs, phone drops and tosses, practice falls onto a mattress) plus <strong>16 real false alarms</strong> saved when I tapped "I'm OK". A fine-tuning notebook then continues training the SisFall model on both, at a low learning rate, and compares the two models on phone recordings that were never used for training, by simulating the app's exact decision logic.</p>
+<h3>Results</h3>''' + table(['Model', 'Falls caught (unseen SisFall people)', 'False alarms (SisFall daily activities)', 'False alarms per hour (phone, held out)', 'Real false alarms it would still raise'], [
+            ['SisFall only', '96.8%', '0.4%', '17.1', '5 of 5'],
+            ['Fine-tuned on phone data', '96.2%', '0.6%', '<strong>4.3</strong>', '<strong>1 of 5</strong>'],
+        ]) + '''
+<p>Fine-tuning cut false alarms on real phone use by about <strong>4×</strong> while recall on people the model had never seen stayed almost the same, so the fine-tuned model now ships in the app. The phone test set is small (one person, 14 minutes and one fall), so these phone numbers show a direction rather than a final accuracy.</p>
+<div class="callout brass"><span class="mono">LESSON</span><p>In one session I mixed my own practice falls with simply dropping the phone, all labelled "fall". The raw signals gave it away: half a second of true free fall before impact, which a dropped phone shows and a phone in a falling person's pocket does not. Training on them would have taught the model that a dropped phone is a fallen person, so I left those recordings out.</p></div>'''),
         ('architecture', 'Architecture', flow([
             ('Flutter app', 'Sensors, model, alerts, maps'),
             ('Firebase Auth', 'Google, email or anonymous sign-in'),
             ('Cloud Firestore', 'Circles, members, alerts, locations — guarded by security rules'),
             ('Firebase Hosting', 'Invite links: <code>/join/CODE</code> opens the app'),
         ]) + '''<p>Invite links are real web URLs. On Android they open the app directly through verified app links; on iPhone (without a paid Apple account) a small page offers an "Open in Vigil" button that hands the code to the app.</p>'''),
+        ('screens', 'Screenshots', '''
+<p>Map backgrounds are blurred to keep the location private.</p>
+<div class="shot-row">
+<figure class="shot"><img src="../assets/vigil/home.jpg" alt="Home screen: You're protected, fall detection and live location on, and a large SOS button" loading="lazy"><figcaption>Home</figcaption></figure>
+<figure class="shot"><img src="../assets/vigil/sos.jpg" alt="SOS sent screen: a helper is on the way, 1.0 km away, shown on a map" loading="lazy"><figcaption>SOS sent, helper on the way</figcaption></figure>
+<figure class="shot"><img src="../assets/vigil/alert.jpg" alt="Full-screen alert on a circle member's phone: Pixel 7 sent an SOS, with map, directions and I'm on my way" loading="lazy"><figcaption>Alert on a circle member's phone</figcaption></figure>
+<figure class="shot"><img src="../assets/vigil/safe.jpg" alt="A helper marked the person as safe; the app asks: Are you safe? Yes or No, I still need help" loading="lazy"><figcaption>"Are you safe?" after a helper marks it</figcaption></figure>
+<figure class="shot"><img src="../assets/vigil/circles.jpg" alt="Home screen list of circles: Family and Pixel 7's circle, with New circle and Join a circle" loading="lazy"><figcaption>Several circles, like groups</figcaption></figure>
+<figure class="shot"><img src="../assets/vigil/circle.jpg" alt="Circle page with photo, name, invite button, members with creator and admin roles" loading="lazy"><figcaption>A circle with creator and admin roles</figcaption></figure>
+</div>'''),
         ('challenges', 'Challenges', '''
 <h3>False alarms from everyday movement</h3><p>Sitting down hard or dropping the phone can look like a fall. The answer was better data from real phone placements (pocket, hand, bag, table), a fine-tuning pipeline, and the countdown so a person can cancel.</p>
 <h3>An alarm that must be heard</h3><p>An alert is useless if it follows the media volume. I configured the audio session so the alarm stays loud with strong vibration even when the phone volume is turned down.</p>
@@ -455,6 +472,7 @@ VIGIL = dict(
 <h3>Maps for everyone</h3><p>The default map tiles repeated the world and showed local-language labels. I switched to tiles with English labels, limited zoom to one world, and added a satellite toggle.</p>'''),
         ('learned', 'What I learned', '''
 <ul><li>The gap between a model that scores well on a dataset and one that works in a pocket — and how to close it with data.</li>
+<li>Labels are part of the model: looking at the raw signals caught mislabelled recordings before they did damage.</li>
 <li>Building a real-time multi-user app on Firestore with security rules that protect location data.</li>
 <li>Mobile platform realities: background limits, deep links, audio sessions, permissions.</li></ul>'''),
         ('docs', 'Documentation', '''

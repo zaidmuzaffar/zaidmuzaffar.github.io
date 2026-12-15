@@ -59,6 +59,8 @@
 .shot img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--ink-2); }
 .shot figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .shot-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+.shot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 700px) { .shot-row { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .shot-pair { grid-template-columns: 1fr; } }
 .doc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .doc { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--ink-2); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .25s, transform .25s; }

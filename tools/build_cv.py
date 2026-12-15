@@ -27,9 +27,9 @@ def contact(with_phone):
 def html(with_phone):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Zaid Muzaffar — CV</title>
 <style>
-@page {{ size: A4; margin: 14mm 15mm 13mm; }}
+@page {{ size: A4; margin: 12mm 14mm 11mm; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; font-family: 'Inter', 'Carlito', sans-serif; font-size: 9.4pt; line-height: 1.4; color: #1d2733; }}
+body {{ margin: 0; font-family: 'Inter', 'Carlito', sans-serif; font-size: 9.2pt; line-height: 1.36; color: #1d2733; }}
 a {{ color: #0B6E8F; text-decoration: none; }}
 header {{ text-align: center; padding-bottom: 8px; border-bottom: 2px solid #0B6E8F; }}
 h1 {{ margin: 0; font-size: 22pt; letter-spacing: 1px; color: #0E2A3B; font-weight: 800; }}
@@ -80,7 +80,7 @@ li {{ margin-bottom: 1px; }}
   <b>Observability</b><span>Prometheus · Grafana · Alertmanager · PromQL alert rules · RED metrics · JSON logs</span>
   <b>Systems &amp; Ops</b><span>Linux administration · process management · networking (subnets, routing, DNS) · SSH · environment configuration · runbooks · postmortems · game days</span>
   <b>Web &amp; Data</b><span>JavaScript · HTML/CSS · React.js · Node.js · Express · REST APIs · PostgreSQL · MongoDB · MySQL · Cloud Firestore</span>
-  <b>AI &amp; Mobile</b><span>Google Gemini API (function calling) · Ollama · TensorFlow Lite · Python · Flutter (Dart)</span>
+  <b>AI &amp; Mobile</b><span>Python · TensorFlow / Keras · TensorFlow Lite (on-device ML) · Google Gemini API (function calling) · Ollama · Flutter (Dart)</span>
 </div>
 
 <h2>Projects</h2>
@@ -107,22 +107,22 @@ li {{ margin-bottom: 1px; }}
   <div class="tech"><b>Tech:</b> JavaScript, Firebase (Auth, Firestore, Hosting, App Check), Gemini AI, Git &nbsp;·&nbsp; <a href="https://starpumphouse.web.app">Live demo</a> · <a href="https://github.com/zaidmuzaffar/star-pump-house">Code</a> · Demo login: demo@starpumphouse.com / Star123@</div>
 </div>
 <div class="item">
+  <div class="row"><b>Vigil – AI Fall Detection &amp; Safety App (iOS &amp; Android)</b><span class="date">Oct 2026 – Dec 2026</span></div>
+  <ul>
+    <li>Flutter app with on-device fall detection, SOS, live location and helper tracking (distance, "reached you", confirm-safe) in private circles with admin roles; access control enforced by Firestore security rules; free tiers only.</li>
+    <li>Trained a 1D CNN on SisFall (96% fall recall on unseen people) and fine-tuned it on ~50 min of my own phone recordings, cutting false alarms on real phone use about 4× (17.1 → 4.3 per hour).</li>
+  </ul>
+  <div class="tech"><b>Tech:</b> Flutter (Dart), TensorFlow Lite, Python, TensorFlow/Keras, Google Colab, Firebase (Auth, Firestore, Hosting) &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/vigil">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/vigil.html">Case study</a></div>
+</div>
+<div class="item">
   <div class="row"><b>Automated Linux System Administration &amp; Shell Scripts</b><span class="date"></span></div>
   <p>Modular Bash scripts automating user access management, environment setup, process monitoring, log parsing and system health checks; versioned and documented in Git.</p>
   <div class="tech"><b>Tech:</b> Linux, Bash, Git</div>
 </div>
 <div class="item">
   <div class="row"><b>Lawyer–Client Matching Web Platform – Final Year Project</b><span class="date">Sep 2024 – Jul 2025</span></div>
-  <ul>
-    <li>Web platform matching clients with lawyers by expertise and search criteria, built end to end.</li>
-    <li>Designed MongoDB schemas and REST API endpoints for data exchange and payment processing; managed environment variables, CORS policies and server deployment.</li>
-  </ul>
+  <p>Web platform matching clients with lawyers by expertise, built end to end: MongoDB schemas, REST API endpoints for data exchange and payments, environment configuration, CORS and server deployment.</p>
   <div class="tech"><b>Tech:</b> React.js, Node.js, Express, MongoDB, REST APIs</div>
-</div>
-<div class="item">
-  <div class="row"><b>Vigil – Fall Detection &amp; Live Location Safety App (in progress)</b><span class="date">Oct 2026 – Present</span></div>
-  <p>Flutter app with an on-device 1D-CNN fall-detection model (TensorFlow Lite) that alerts trusted circles with live location, a loud alarm and strong vibration; Firebase backend with security rules.</p>
-  <div class="tech"><b>Tech:</b> Flutter (Dart), TensorFlow Lite, Python, Google Colab, Firebase</div>
 </div>
 <div class="item">
   <div class="row"><b>Voice AI Assistant for macOS (in progress)</b><span class="date">Oct 2026 – Present</span></div>
