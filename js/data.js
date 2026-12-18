@@ -133,6 +133,7 @@ window.SITE = {
       links: [
         { label: 'Case study →', href: 'projects/vigil.html', main: true },
         { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/vigil' },
+        { label: 'How it works (PDF) ↓', href: 'docs/Vigil_How_It_Works.pdf' },
         { label: 'Project site ↗', href: 'https://vigil-7fa6b.web.app' },
         { label: 'PDF ↓', href: 'docs/Vigil_Case_Study.pdf' }
       ]
