@@ -417,7 +417,7 @@ VIGIL = dict(
     lead='A free safety app for iPhone and Android. A small neural network on the phone watches for falls; if you don\'t answer "Are you okay?", the people in your circle get a full-screen alert with your live location.',
     meta=[('ROLE', 'Sole developer: app, ML model, backend'), ('PLATFORMS', 'Android & iOS (Flutter)'),
           ('ML', '1D CNN · SisFall · TensorFlow Lite'), ('BACKEND', 'Firebase Auth · Firestore · Hosting'), ('RESULT', '4× fewer false alarms after fine-tuning')],
-    links=[btn('https://github.com/zaidmuzaffar/vigil', 'Source code ↗', True), btn('https://vigil-7fa6b.web.app', 'Project site ↗'), btn('../docs/Vigil_How_It_Works.pdf', 'How it works PDF ↓'), btn('../docs/Vigil_Case_Study.pdf', 'Case study PDF ↓')],
+    links=[btn('https://github.com/zaidmuzaffar/vigil/releases/latest/download/Vigil-arm64.apk', 'Download APK ↓', True), btn('https://github.com/zaidmuzaffar/vigil', 'Source code ↗'), btn('https://vigil-7fa6b.web.app', 'Project site ↗'), btn('../docs/Vigil_How_It_Works.pdf', 'How it works PDF ↓'), btn('../docs/Vigil_Case_Study.pdf', 'Case study PDF ↓')],
     next=('voice-assistant.html', '"Mac" — Voice AI Assistant'),
     sections=[
         ('problem', 'The problem', '''

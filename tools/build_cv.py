@@ -112,7 +112,7 @@ li {{ margin-bottom: 1px; }}
     <li>Flutter app with on-device fall detection, SOS, live location and helper tracking (distance, "reached you", confirm-safe) in private circles with admin roles; access control enforced by Firestore security rules; free tiers only.</li>
     <li>Trained a 1D CNN on SisFall (96% fall recall on unseen people) and fine-tuned it on ~50 min of my own phone recordings, cutting false alarms on real phone use about 4× (17.1 → 4.3 per hour).</li>
   </ul>
-  <div class="tech"><b>Tech:</b> Flutter (Dart), TensorFlow Lite, Python, TensorFlow/Keras, Google Colab, Firebase (Auth, Firestore, Hosting) &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/vigil">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/vigil.html">Case study</a></div>
+  <div class="tech"><b>Tech:</b> Flutter (Dart), TensorFlow Lite, Python, TensorFlow/Keras, Google Colab, Firebase (Auth, Firestore, Hosting) &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/vigil">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/vigil.html">Case study</a> · <a href="https://github.com/zaidmuzaffar/vigil/releases/latest/download/Vigil-arm64.apk">Download APK</a></div>
 </div>
 <div class="item">
   <div class="row"><b>Automated Linux System Administration &amp; Shell Scripts</b><span class="date"></span></div>
