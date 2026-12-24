@@ -57,7 +57,7 @@ li {{ margin-bottom: 1px; }}
 </header>
 
 <h2>Profile</h2>
-<p>Computer Science graduate focused on cloud engineering and DevOps. Completed a 160-hour Cloud &amp; DevOps internship with an overall rating of Excellent, and built ShopOps: a production-style platform that takes a web service from laptop to Kubernetes with CI security scanning, Terraform on AWS, Helm, GitOps with Argo CD and Prometheus/Grafana monitoring, then runs it like production with Slack alerts, a runbook and a game day, at zero cost. Also built and deployed a live Firebase web application that my family's hardware business uses every day. Looking for a Cloud / DevOps role to automate deployment pipelines and run reliable, scalable infrastructure.</p>
+<p>Computer Science graduate focused on cloud engineering and DevOps. Completed a 160-hour Cloud &amp; DevOps internship with an overall rating of Excellent, and built ShopOps: a production-style platform that takes a web service from laptop to Kubernetes with CI security scanning, Terraform on AWS, Helm, GitOps with Argo CD and Prometheus/Grafana monitoring, then runs it like production with Slack alerts, a runbook, a game day and a week on AWS, at zero cost. Also built and deployed a live Firebase web application that my family's hardware business uses every day. Looking for a Cloud / DevOps role to automate deployment pipelines and run reliable, scalable infrastructure.</p>
 
 <h2>Experience</h2>
 <div class="item">
@@ -87,14 +87,14 @@ li {{ margin-bottom: 1px; }}
 <div class="item">
   <div class="row"><b>ShopOps Platform – Production DevOps Pipeline (all 8 phases done)</b><span class="date">Nov 2026 – Present</span></div>
   <ul>
-    <li>Took a Node.js/PostgreSQL service from laptop to production as company-style work (PLAT-101) at zero cost.</li>
     <li><b>CI:</b> GitHub Actions runs the tests, builds multi-stage non-root images and blocks fixable HIGH/CRITICAL vulnerabilities with Trivy; images are pushed to GHCR only from main.</li>
     <li><b>Terraform on AWS:</b> two-zone VPC without a NAT gateway, tiered security groups, S3 remote state with locking, budget alerts, and GitHub OIDC instead of stored keys.</li>
     <li><b>Kubernetes:</b> Helm chart with probes, resource limits, autoscaling (2–5 pods) and disruption budgets, deployed by Argo CD with automatic sync and self-healing.</li>
     <li><b>Monitoring and hardening:</b> Prometheus metrics, a Grafana dashboard and alerts; daily backups with a restore test, Sealed Secrets, TLS via cert-manager, k6 load tests (50 req/s, 0 errors, p95 8 ms).</li>
     <li><b>Operations:</b> Slack alerts linked to a runbook, a blameless postmortem, and a game day of five experiments that found 17 issues, including a database outage that was caught only because the API crashed.</li>
+    <li><b>One week on AWS:</b> k3s on EC2 built by Terraform, with Let's Encrypt HTTPS and backups in S3; recovered a destroyed server with its data in 13 min; load test of 5,375 requests with 0 errors (p95 255 ms, Pakistan to US).</li>
   </ul>
-  <div class="tech"><b>Tech:</b> Node.js, PostgreSQL, Docker, GitHub Actions, Trivy, Terraform, AWS, Kubernetes (k3d), Helm, Argo CD, Prometheus, Grafana, Alertmanager, Slack, cert-manager, k6 &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/shopops-platform">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/shopops-platform.html">Case study</a></div>
+  <div class="tech"><b>Tech:</b> Node.js, PostgreSQL, Docker, GitHub Actions, Trivy, Terraform, AWS, Kubernetes (k3d, k3s), Helm, Argo CD, Prometheus, Grafana, Alertmanager, Slack, cert-manager, k6 &nbsp;·&nbsp; <a href="https://github.com/zaidmuzaffar/shopops-platform">Code</a> · <a href="https://zaidmuzaffar.github.io/projects/shopops-platform.html">Case study</a></div>
 </div>
 <div class="item">
   <div class="row"><b>Star Pump House – Shop Management System (Live)</b><span class="date">Sep 2026 – Oct 2026</span></div>

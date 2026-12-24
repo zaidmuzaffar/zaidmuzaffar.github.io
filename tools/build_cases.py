@@ -85,12 +85,12 @@ SHOPOPS = dict(
     title='ShopOps Platform',
     kicker='CASE STUDY 01 · CLOUD &amp; DEVOPS · DONE · 8/8',
     h1='ShopOps Platform<br><span style="color:var(--accent)">From laptop to production, the DevOps way</span>',
-    lead='A small inventory service taken through the whole path a real team uses to ship and run software: containers, a CI pipeline with security scanning, infrastructure as code, Kubernetes, GitOps, monitoring, hardening and operations. Planned as company ticket PLAT-101 and built phase by phase on a zero-cost budget. All eight phases are done, ending with a game day in which I broke it on purpose to test the alerts and the runbook.',
+    lead='A small inventory service taken through the whole path a real team uses to ship and run software: containers, a CI pipeline with security scanning, infrastructure as code, Kubernetes, GitOps, monitoring, hardening and operations. Planned as company ticket PLAT-101 and built phase by phase on a zero-cost budget. All eight phases are done, including a game day in which I broke it on purpose. It then ran on AWS for a week, where I destroyed the server and had the shop and its data back in 13 minutes.',
     meta=[('ROLE', 'Sole engineer: app, containers, pipeline, infrastructure, operations'), ('TICKET', 'PLAT-101 · 8 phases'),
           ('DONE', 'Phase 0 → 8: app, Docker, CI, Terraform, Kubernetes, GitOps, monitoring, hardening, operations'),
-          ('NEXT', 'One budget-capped week on AWS before March 2027, then terraform destroy'), ('BUDGET', '$0 paid — free tools, free tiers and AWS credits')],
+          ('ON AWS', 'One week in December 2026, then removed with terraform destroy'), ('BUDGET', '$0 paid — free tools, free tiers and AWS credits')],
     links=[btn(REPO, 'Source code ↗', True), btn(REPO + '/blob/main/docs/architecture.md', 'Architecture ↗'),
-           btn(REPO + '/blob/main/docs/game-days/2026-12-05.md', 'Game day report ↗'), btn(REPO + '/actions', 'Pipeline runs ↗'),
+           btn(REPO + '/blob/main/docs/game-days/2026-12-05.md', 'Game day report ↗'), btn(REPO + '/blob/main/docs/cloud-week.md', 'Cloud week ↗'), btn(REPO + '/actions', 'Pipeline runs ↗'),
            btn(REPO + '/tree/main/k8s/helm/shopops', 'Helm chart ↗'), btn(REPO + '/tree/main/infra', 'Terraform ↗')],
     next=('star-pump-house.html', 'Star Pump House — Shop Management System'),
     sections=[
@@ -207,7 +207,7 @@ SHOPOPS = dict(
             ('A blameless postmortem', 'When the daily backup did not start on 25 November, I wrote it up the way a company would: timeline, investigation, root cause and action items (see below).'),
             ('A game day', 'Five experiments in one morning: a pod killed under load, the API stopped, the database stopped twice (before and after the fixes) and deleted data restored. 17 findings; 16 are closed.'),
             ('A cost report', 'Every account checked: AWS used $5.30 of free credits since September and nothing was paid. Most of it went to disks from an earlier course, in a region ShopOps never used. They are deleted now.'),
-            ('An architecture document', 'One page with a diagram of every part, how a change and a request travel, where the secrets live, the design decisions and what changes in the cloud week.'),
+            ('An architecture document', 'One page with a diagram of every part, how a change and a request travel, where the secrets live, the design decisions and what changed in the cloud week.'),
         ]) + '''
 <figure class="shot"><img src="../assets/shopops/slack-backup-late.jpg" alt="Slack #alerts channel: the ShopOps Alerts app posts FIRING: ShopOpsBackupLate (warning) with a red bar, then RESOLVED: ShopOpsBackupLate with a green bar" loading="lazy"><figcaption>Slack on 7 December: the laptop had slept through the backup's slot, so <code>ShopOpsBackupLate</code> fired. Starting the missed run by hand resolved it.</figcaption></figure>
 <h3>Game day: one alert was hiding another</h3>
@@ -221,7 +221,21 @@ SHOPOPS = dict(
              ['Shop unavailable for', '6 min 28 s', '4 min 9 s']]) + '''
 <p>The other experiments went as planned or close to it. Deleting an API pod while k6 sent about 20 requests per second failed 0 of 1,780 requests. With the API scaled to zero, Slack rang after about 4 minutes and RESOLVED came 5 minutes after the fix, but the runbook had no row for "no pods at all"; it has one now. After I deleted every product, the runbook's restore brought the data back in 2½ minutes. It also found a trap: the example dump name in the command was a real file, so running it unchanged restored an older dump without a warning. The example is now <code>CHANGE-ME.dump</code>, which makes the restore stop.</p>
 <h3>What it costs</h3>
-<p>Nothing has been paid. GitHub, Slack and the laptop cluster are free, and AWS charged $5.30 since September, all of it covered by the Free plan's credits. Almost all of that was storage nobody used: three stopped EC2 instances from an earlier course still held 24 GB of disks in a region ShopOps never used. Cost Explorer grouped by usage type showed the line, a scan of every region found the instances, and they were deleted with their disks. For comparison, the same platform on managed AWS services (EKS, two nodes, RDS, a load balancer, a NAT gateway and public IPs) would cost a company about $285 a month. The cloud week, one week on a single EC2 instance before the Free plan ends in March 2027, is estimated at $17.50 of credits.</p>'''),
+<p>Nothing has been paid. GitHub, Slack and the laptop cluster are free, and before the cloud week AWS had charged $5.30 since September, all of it covered by the Free plan's credits. Almost all of that was storage nobody used: three stopped EC2 instances from an earlier course still held 24 GB of disks in a region ShopOps never used. Cost Explorer grouped by usage type showed the line, a scan of every region found the instances, and they were deleted with their disks. For comparison, the same platform on managed AWS services (EKS, two nodes, RDS, a load balancer, a NAT gateway and public IPs) would cost a company about $285 a month. The cloud week, on a single EC2 instance, used about $17.50 of credits.</p>'''),
+        ('cloud-week', 'The cloud week — ShopOps on AWS', '''
+<p>From 15 to 22 December 2026 the same platform ran on AWS: k3s on one EC2 instance, created by Terraform, set up by its own first-boot script and deployed by Argo CD from Git. It had a public address with a Let's Encrypt certificate, alerts in Slack and database backups copied to S3 every hour. There was no SSH: a shell came only through AWS Session Manager. The point was not to keep a shop online but to get numbers I can stand behind.</p>''' +
+         table(['Measured', 'Result'], [
+             ['Setup, from <code>terraform apply</code> to HTTPS', '47 min, most of it one-time work by hand; the first boot took 3 min 28 s'],
+             ['Recovery after losing the server', '12 min 55 s, data included'],
+             ['Load test, Pakistan to Virginia', '5,375 requests, 0 failed, p95 255 ms (about 218 ms of it is the distance)'],
+             ['Uptime checks', '29 of 29 passed, but far fewer ran than planned (see below)'],
+             ['Cost', 'About $17.50 of free credits, calculated from the hours used'],
+             ['Left over after <code>terraform destroy</code>', 'Nothing: all 11 resources removed, checked in every region']]) + '''
+<h3>Losing the server on purpose</h3>
+<p>On day 5 I had Terraform destroy the instance and build a new one. After I typed <code>yes</code>, nothing needed me until the shop answered over HTTPS again, 6 min 23 s after the start: the DNS name followed the new IP, a new certificate was issued, and the secrets in Git opened because the Sealed Secrets key was saved outside the server. Restoring the database from S3 took the other 6½ minutes. A product I had added after that day's backup was gone, which is the honest limit of a daily backup: up to a day of changes.</p>
+<h3>What did not go to plan</h3>
+<ul><li><strong>The uptime check hardly ran.</strong> A GitHub Actions schedule should have checked every 15 minutes, about 670 times. GitHub ran it 29 times. All passed, but no check noticed the 6-minute outage I caused myself, so I do not call it 100% uptime. A scheduled workflow is not a monitor.</li>
+<li><strong>The runbook had a gap.</strong> On a new k3s server the backup volume does not exist until a pod mounts it, so there was nowhere to copy the backups to. I found this while preparing the drill; the runbook now covers it.</li></ul>'''),
         ('incidents', 'What went wrong, and how I fixed it', '''
 <h3>The scanner blocked my first pull request</h3>
 <p>Both image builds failed on the first pipeline run: Trivy found <strong>high-severity vulnerabilities in zlib</strong> inside the base images, with fixed versions already available. I upgraded OS packages during the build, moved Nginx to the maintained stable image and removed <code>npm</code> and <code>corepack</code> from the API runtime image, which the running app never uses. The next run passed. The problem was caught before merge, not in production.</p>
@@ -253,12 +267,12 @@ SHOPOPS = dict(
              ['Fail the pipeline only on fixable vulnerabilities', 'Blocks real, actionable risk without failing on issues nobody can fix yet.'],
              ['GitHub OIDC instead of stored AWS keys', 'Short-lived credentials; nothing long-lived to leak from the repository.'],
              ['No NAT gateway', "The private subnets don't need the internet yet, and a NAT gateway is billed for every hour it exists."],
-             ['Local Kubernetes (k3d) instead of EKS', 'Same skills, zero cost; the cloud is used briefly at the end, behind budget alerts.'],
+             ['Local Kubernetes (k3d) instead of EKS', 'Same skills, zero cost; the cloud was used for one week at the end, behind budget alerts.'],
              ['The cluster changes only through Git (Argo CD)', 'Every change is reviewed, recorded in history and reversible with a revert.'],
              ['Dashboards and alerts inside the Helm chart', 'They are versioned and reviewed like code, and deployed together with the app they watch.'],
              ['Official nginx image, made non-root by us', 'nginx-unprivileged is rebuilt once a week; the official image gets each nginx release within about a day.'],
              ['Sealed Secrets for the database password', 'Git stays the single source of truth with no plain-text secret in it, and no paid secret store is needed.'],
-             ['cert-manager with a local CA', "Certificates are issued and renewed automatically, with the same Ingress setup Let's Encrypt will use in the cloud."],
+             ['cert-manager with a local CA', "Certificates are issued and renewed automatically, with the same Ingress setup Let's Encrypt used in the cloud week."],
              ['Load-test thresholds equal to the alert', 'p95 under 500 ms means the same thing in the k6 test and in production monitoring.'],
              ['Alerts to Slack, each linking to its runbook section', 'Whoever gets the alert sees what broke and where the fix is written, on the phone.'],
              ['A database alert separate from the API alert', 'Each cause needs its own signal; the game day showed one alert hiding another.'],
@@ -278,6 +292,7 @@ SHOPOPS = dict(
 <li>Argo CD answers "does the cluster match Git?", not "can people shop?". Only the alerts answer the second question.</li>
 <li>On a laptop, sleep stops clocks: schedules, token renewals and alert timers count only the time it is awake.</li>
 <li>The bill is a metric too. Grouping it by usage type and scanning every region found waste where I was not looking.</li>
+<li>A server you can rebuild from Git in minutes is worth more than one you keep repairing, but only if its keys and data live somewhere else.</li>
 <li>"Free" is a design constraint, not an excuse. It shaped the network, the cluster and the order of the work.</li></ul>'''),
         ('docs', 'Documentation', '''
 <h3>Operations documents</h3>
@@ -285,7 +300,8 @@ SHOPOPS = dict(
 <li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/runbook.md">Runbook</a>: what to do when each alert fires, and how to back up and restore by hand.</li>
 <li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/postmortems/2026-11-25-missed-backup.md">Postmortem</a>: the backup that did not start on 25 November.</li>
 <li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/game-days/2026-12-05.md">Game day report</a>: five experiments, timed to the second, and the 17 findings.</li>
-<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/cost-report.md">Cost report</a>: what ShopOps costs, where the $5.30 of credits went and what the cloud week will cost.</li></ul>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/cost-report.md">Cost report</a>: what ShopOps costs, where the first $5.30 of credits went and the estimate for the cloud week.</li>
+<li><a href="https://github.com/zaidmuzaffar/shopops-platform/blob/main/docs/cloud-week.md">Cloud week</a>: the plan, the measured results and everything that went wrong.</li></ul>
 <h3>Run it with Docker Compose</h3>
 <ol><li>Clone <code>github.com/zaidmuzaffar/shopops-platform</code> and install Docker.</li>
 <li>Create the secret file: <code>echo "POSTGRES_PASSWORD=yourpassword" &gt; .env</code> (letters and numbers only).</li>

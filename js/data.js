@@ -97,7 +97,7 @@ window.SITE = {
   projects: [
     {
       title: 'ShopOps Platform — Production DevOps Pipeline', status: 'done', statusText: 'DONE · 8/8', cats: ['cloud'],
-      desc: 'A DevOps project run like real company work (ticket PLAT-101): an inventory API and PostgreSQL taken from laptop to production in eight phases, on a $0 budget. Docker, CI with Trivy, Terraform on AWS with OIDC, Kubernetes with Helm, Argo CD GitOps, Prometheus/Grafana, tested backups, Sealed Secrets and TLS, then run like production: Slack alerts, a runbook, a postmortem and a game day.',
+      desc: 'A DevOps project run like real company work (ticket PLAT-101): an inventory API and PostgreSQL taken from laptop to production in eight phases, on a $0 budget. Docker, CI with Trivy, Terraform on AWS with OIDC, Kubernetes with Helm, Argo CD GitOps, Prometheus/Grafana, tested backups, Sealed Secrets and TLS, then run like production: Slack alerts, a runbook, a postmortem, a game day and a week on AWS, where a destroyed server was back with its data in 13 minutes.',
 
       stack: 'Node.js · PostgreSQL · Docker · GitHub Actions · Trivy · Terraform · AWS · Kubernetes · Helm · Argo CD · Prometheus · Grafana · Alertmanager · cert-manager · k6',
       links: [
