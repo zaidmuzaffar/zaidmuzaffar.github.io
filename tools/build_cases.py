@@ -601,7 +601,7 @@ LAWYER = dict(
     lead='My final year project at COMSATS: a web platform that helps clients find the right lawyer by expertise and search criteria, built end to end from database to interface.',
     meta=[('CONTEXT', 'Final Year Project, COMSATS Abbottabad'), ('STACK', 'React · Node.js · Express · MongoDB'), ('YEAR', '2025–2026'), ('STATUS', 'Complete')],
     links=[btn('../docs/Lawyer_Client_Platform_Case_Study.pdf', 'Case study PDF ↓', True), btn('https://github.com/zaidmuzaffar', 'GitHub profile ↗')],
-    next=('shopops-platform.html', 'ShopOps Platform — Production DevOps Pipeline'),
+    next=('edgeslide.html', 'EdgeSlide — Trackpad Media Remote for Mac'),
     sections=[
         ('problem', 'The problem', '''
 <p>Finding a lawyer usually depends on word of mouth. A client with a specific legal issue has no easy way to compare lawyers by what they actually practice. The platform brings both sides together and matches them on expertise and search parameters.</p>'''),
@@ -623,6 +623,65 @@ LAWYER = dict(
     ],
 )
 
-for p in (SHOPOPS, SPH, VIGIL, VOICE, LINUX, LAWYER):
+# =====================================================================
+# 6. EDGESLIDE
+# =====================================================================
+EDGESLIDE = dict(
+    file='edgeslide.html',
+    title='EdgeSlide',
+    kicker='CASE STUDY 07 · SIDE PROJECT · OPEN SOURCE',
+    h1='EdgeSlide<br><span style="color:var(--accent)">The trackpad as a media remote</span>',
+    lead='A free macOS menu bar app. Hold the Option key and a colourful copy of the trackpad appears on screen, following your finger: slide for volume and brightness, swipe to skip, or lift on a button to press it.',
+    meta=[('ROLE', 'Idea, product decisions, testing on real hardware'), ('PLATFORM', 'macOS 13 or later'),
+          ('BUILT WITH', 'Swift · SwiftUI, with AI-assisted coding'), ('RELEASE', 'DMG on GitHub · MIT licence')],
+    links=[btn('https://github.com/zaidmuzaffar/EdgeSlide/releases/latest', 'Download for Mac ↓', True), btn('https://github.com/zaidmuzaffar/EdgeSlide', 'Source code ↗')],
+    next=('shopops-platform.html', 'ShopOps Platform — Production DevOps Pipeline'),
+    sections=[
+        ('idea', 'The idea', '''
+<p>It started with a different question: can a MacBook become a touch screen? The display has no touch sensor, so software alone cannot do it. But the <strong>trackpad</strong> already knows exactly where every finger is, and most of the time only the cursor uses that. EdgeSlide puts it to work.</p>
+<figure class="shot"><img src="../assets/edgeslide/panel.jpg" alt="The EdgeSlide panel: media buttons along the top, brightness and volume strips at the sides, keep-awake, screenshot and mute buttons along the bottom" loading="lazy"><figcaption>Illustration of the panel. The lit button is the one under the finger.</figcaption></figure>'''),
+        ('features', 'What it does', features([
+            ('Sides for levels', 'Slide along the left edge for brightness and the right edge for volume. The strips show the level live.'),
+            ('Swipe to skip', 'A quick swipe along the top asks the player to skip by 5 to 30 seconds. Repeated swipes add up.'),
+            ('Lift to press', 'Move slowly to choose a button, then lift the finger to press it. Lift in the empty middle to cancel.'),
+            ('Everyday tools', 'Play/pause, tracks, mute, keep the screen awake, and screenshots of an area or the full screen.'),
+            ('Your own layout', 'Drag the buttons around in Settings, the way apps move on an iPhone home screen.'),
+            ('Stays out of the way', 'The cursor stays where it was, and scrolling still goes to the window under it.'),
+        ])),
+        ('architecture', 'Architecture', flow([
+            ('Trackpad', 'Raw finger positions'),
+            ('Gesture engine', 'Slide, swipe, tap or lift?'),
+            ('Controller', 'Decides what to do'),
+            ('Actions', 'Volume, brightness, media, tools'),
+        ]) + '''
+<p>The gesture engine has no UI or system code in it, so its rules can be checked without a trackpad. The on-screen panel is only a picture: it shows the state and never takes the mouse.</p>'''),
+        ('permissions', 'The permission problem', '''
+<p>The first version controlled video by sending key presses. macOS only allows that with the <strong>Accessibility</strong> permission, and its warning was blunt: the app would be able to read everything typed and control the whole Mac.</p>
+<p>That is far too much power for a volume slider, so the design changed instead of the user's settings. EdgeSlide now asks the macOS media system to skip or change track, and never presses keys.</p>''' + table(['', 'First version', 'Now'], [
+            ['How it controls media', 'Simulated key presses', 'Commands to the media system'],
+            ['Accessibility permission', 'Required', '<strong>Not needed</strong>'],
+            ['Screen Recording', 'Not used', 'Optional, only for instant screenshots'],
+        ]) + '''
+<div class="callout brass"><span class="mono">LESSON</span><p>Least privilege is a design choice, not a setting. If a feature needs too much access, look for another way to build the feature first.</p></div>'''),
+        ('challenges', 'Other challenges', '''
+<h3>A cursor that would not stay still</h3><p>macOS only lets the frontmost app lock the cursor, and a menu bar app never is. Pulling the cursor back after each move made it shake. The fix uses a side effect: after an app places the cursor, macOS briefly ignores mouse movement, so placing it on its own spot keeps it still.</p>
+<h3>Buttons at the rim</h3><p>Buttons at the very edge lit up but did not always respond. Presses and taps are now read from the trackpad itself instead of waiting for a click from macOS.</p>
+<h3>Swipe or selection?</h3><p>Both are one finger moving along the same row. The speed at the moment the finger lifts decides: fast is a swipe, slow is a choice.</p>'''),
+        ('limits', 'Known limits', '''
+<ul><li>Skipping depends on the player. Some, including browsers, may ignore the request.</li>
+<li>It relies on private Apple frameworks, so a macOS update could break parts of it, and it cannot go on the Mac App Store.</li>
+<li>It is not notarized yet, so macOS asks for confirmation the first time it opens.</li>
+<li>Tested on one MacBook Pro with an M2 Pro.</li></ul>'''),
+        ('docs', 'Documentation', '''
+<h3>Install</h3>
+<ol><li>Download <code>EdgeSlide.dmg</code> from GitHub Releases and open it.</li>
+<li>Drag EdgeSlide into Applications and open it.</li>
+<li>If macOS blocks it, click Done, then use System Settings › Privacy &amp; Security › Open Anyway.</li></ol>
+<h3>Build from source</h3>
+<p>With Xcode's command line tools installed: <code>bash install.sh</code> builds and installs it, and <code>bash make-dmg.sh</code> makes the DMG.</p>'''),
+    ],
+)
+
+for p in (SHOPOPS, SPH, VIGIL, VOICE, LINUX, LAWYER, EDGESLIDE):
     page(p)
 print('ok', os.listdir(OUT))

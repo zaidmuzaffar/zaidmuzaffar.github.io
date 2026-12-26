@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
+<script>(function(){var small=Math.min(screen.width,screen.height)<900,v=null;try{v=localStorage.getItem('zaid-view');}catch(e){}if(small)document.documentElement.classList.add('small-device');if(small&&v!=='mobile'){document.getElementById('vp').setAttribute('content','width=1100');document.documentElement.classList.add('laptop-view');}})();</script>
+<title>EdgeSlide — Case study · Zaid Muzaffar</title>
+<meta name="description" content="A free macOS menu bar app. Hold the Option key and a colourful copy of the trackpad appears on screen, following your finger: slide for volume and brightness, swipe to skip, or lift on a button to press it.">
+<meta property="og:title" content="EdgeSlide — Case study · Zaid Muzaffar">
+<meta property="og:description" content="A free macOS menu bar app. Hold the Option key and a colourful copy of the trackpad appears on screen, following your finger: slide for volume and brightness, swipe to skip, or lift on a button to press it.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07131A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('zaid-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/sections.css">
+<link rel="stylesheet" href="../css/case.css">
+</head>
+<body data-base="../">
+<div class="toast" role="status" aria-live="polite"></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html#top" class="logo" aria-label="zaid.ops home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle class="logo-ring" cx="17" cy="17" r="15" fill="none" stroke-width="2"/><g class="logo-hand"><path d="M17 6 L17 17 L26 21" fill="none" stroke-width="2.5" stroke-linecap="round"/></g></svg><span class="logo-text">zaid<em>.ops</em></span></a>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">
+      <nav class="nav-links"><a href="../index.html#projects" style="display:inline-block">all projects</a></nav>
+      <div class="nav-tools">
+        <button type="button" class="icon-btn" data-palette aria-label="Search the site (Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="kbd-hint">Ctrl K</span></button>
+        <button type="button" class="icon-btn view-btn" data-view-toggle hidden></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a href="../index.html#contact" class="nav-cta">ssh zaid →</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="wrap case-hero">
+  <a class="back" href="../index.html#projects">← all projects</a>
+  <span class="label"><span class="dot"></span>CASE STUDY 07 · SIDE PROJECT · OPEN SOURCE</span>
+  <h1 class="reveal">EdgeSlide<br><span style="color:var(--accent)">The trackpad as a media remote</span></h1>
+  <p class="lead reveal d1">A free macOS menu bar app. Hold the Option key and a colourful copy of the trackpad appears on screen, following your finger: slide for volume and brightness, swipe to skip, or lift on a button to press it.</p>
+  <div class="meta reveal d2"><div><small>ROLE</small><b>Idea, product decisions, testing on real hardware</b></div><div><small>PLATFORM</small><b>macOS 13 or later</b></div><div><small>BUILT WITH</small><b>Swift · SwiftUI, with AI-assisted coding</b></div><div><small>RELEASE</small><b>DMG on GitHub · MIT licence</b></div></div>
+  
+  <div class="case-links reveal d3"><a class="btn btn-primary" href="https://github.com/zaidmuzaffar/EdgeSlide/releases/latest">Download for Mac ↓</a><a class="btn btn-ghost" href="https://github.com/zaidmuzaffar/EdgeSlide">Source code ↗</a></div>
+</section>
+<div class="stage-divider" aria-hidden="true">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="xMidYMid slice">
+    <defs><filter id="sdglow7" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <path class="sd-base" d="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440" fill="none" stroke-width="2"/>
+    <path class="comet sd-glow" d="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440" pathLength="1000" fill="none" stroke-width="6" stroke-linecap="round" filter="url(#sdglow7)" opacity=".55"/>
+    <path class="comet sd-core" d="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440" pathLength="1000" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <rect class="packet" x="-7" y="-3.5" width="14" height="7" rx="3.5"><animateMotion dur="4.5s" begin="0s" repeatCount="indefinite" rotate="auto" path="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440"/></rect><rect class="packet" x="-7" y="-3.5" width="14" height="7" rx="3.5"><animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite" rotate="auto" path="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440"/></rect><rect class="packet" x="-7" y="-3.5" width="14" height="7" rx="3.5"><animateMotion dur="4.5s" begin="3s" repeatCount="indefinite" rotate="auto" path="M0 70 H520 C570 70 570 34 620 34 H820 C870 34 870 70 920 70 H1440"/></rect>
+    <g class="sd-node"><circle cx="400" cy="70" r="6" stroke-width="2"/><text x="400" y="98" text-anchor="middle">plan ✓</text></g>
+    <g class="sd-node"><circle cx="1040" cy="70" r="6" stroke-width="2"/><text x="1040" y="98" text-anchor="middle">ship ✓</text></g>
+    <rect class="sd-pulse" x="652" y="20" width="136" height="28" rx="14" stroke-width="1.5"/>
+    <rect class="sd-pill" x="652" y="20" width="136" height="28" rx="14" stroke-width="1.5"/>
+    <text class="sd-label" x="720" y="38.5" text-anchor="middle">case study</text>
+  </svg>
+</div>
+<div class="wrap case-body">
+  <nav class="toc" aria-label="On this page"><a href="#idea">01 the idea</a><a href="#features">02 what it does</a><a href="#architecture">03 architecture</a><a href="#permissions">04 the permission problem</a><a href="#challenges">05 other challenges</a><a href="#limits">06 known limits</a><a href="#docs">07 documentation</a></nav>
+  <div class="case-content">
+    <section id="idea" class="reveal"><h2><span class="num">01 / the idea</span>The idea</h2>
+<p>It started with a different question: can a MacBook become a touch screen? The display has no touch sensor, so software alone cannot do it. But the <strong>trackpad</strong> already knows exactly where every finger is, and most of the time only the cursor uses that. EdgeSlide puts it to work.</p>
+<figure class="shot"><img src="../assets/edgeslide/panel.jpg" alt="The EdgeSlide panel: media buttons along the top, brightness and volume strips at the sides, keep-awake, screenshot and mute buttons along the bottom" loading="lazy"><figcaption>Illustration of the panel. The lit button is the one under the finger.</figcaption></figure></section><section id="features" class="reveal"><h2><span class="num">02 / what it does</span>What it does</h2><div class="feature-grid"><div class="feature"><b>Sides for levels</b><span>Slide along the left edge for brightness and the right edge for volume. The strips show the level live.</span></div><div class="feature"><b>Swipe to skip</b><span>A quick swipe along the top asks the player to skip by 5 to 30 seconds. Repeated swipes add up.</span></div><div class="feature"><b>Lift to press</b><span>Move slowly to choose a button, then lift the finger to press it. Lift in the empty middle to cancel.</span></div><div class="feature"><b>Everyday tools</b><span>Play/pause, tracks, mute, keep the screen awake, and screenshots of an area or the full screen.</span></div><div class="feature"><b>Your own layout</b><span>Drag the buttons around in Settings, the way apps move on an iPhone home screen.</span></div><div class="feature"><b>Stays out of the way</b><span>The cursor stays where it was, and scrolling still goes to the window under it.</span></div></div></section><section id="architecture" class="reveal"><h2><span class="num">03 / architecture</span>Architecture</h2><div class="flow-diagram"><div class="flow-node"><b>Trackpad</b><span>Raw finger positions</span></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 36 14"><path class="flow" d="M0 7 H30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M26 2 L33 7 L26 12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><div class="flow-node"><b>Gesture engine</b><span>Slide, swipe, tap or lift?</span></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 36 14"><path class="flow" d="M0 7 H30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M26 2 L33 7 L26 12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><div class="flow-node"><b>Controller</b><span>Decides what to do</span></div><div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 36 14"><path class="flow" d="M0 7 H30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M26 2 L33 7 L26 12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><div class="flow-node"><b>Actions</b><span>Volume, brightness, media, tools</span></div></div>
+<p>The gesture engine has no UI or system code in it, so its rules can be checked without a trackpad. The on-screen panel is only a picture: it shows the state and never takes the mouse.</p></section><section id="permissions" class="reveal"><h2><span class="num">04 / the permission problem</span>The permission problem</h2>
+<p>The first version controlled video by sending key presses. macOS only allows that with the <strong>Accessibility</strong> permission, and its warning was blunt: the app would be able to read everything typed and control the whole Mac.</p>
+<p>That is far too much power for a volume slider, so the design changed instead of the user's settings. EdgeSlide now asks the macOS media system to skip or change track, and never presses keys.</p><div class="table-box"><table><thead><tr><th></th><th>First version</th><th>Now</th></tr></thead><tbody><tr><td>How it controls media</td><td>Simulated key presses</td><td>Commands to the media system</td></tr><tr><td>Accessibility permission</td><td>Required</td><td><strong>Not needed</strong></td></tr><tr><td>Screen Recording</td><td>Not used</td><td>Optional, only for instant screenshots</td></tr></tbody></table></div>
+<div class="callout brass"><span class="mono">LESSON</span><p>Least privilege is a design choice, not a setting. If a feature needs too much access, look for another way to build the feature first.</p></div></section><section id="challenges" class="reveal"><h2><span class="num">05 / other challenges</span>Other challenges</h2>
+<h3>A cursor that would not stay still</h3><p>macOS only lets the frontmost app lock the cursor, and a menu bar app never is. Pulling the cursor back after each move made it shake. The fix uses a side effect: after an app places the cursor, macOS briefly ignores mouse movement, so placing it on its own spot keeps it still.</p>
+<h3>Buttons at the rim</h3><p>Buttons at the very edge lit up but did not always respond. Presses and taps are now read from the trackpad itself instead of waiting for a click from macOS.</p>
+<h3>Swipe or selection?</h3><p>Both are one finger moving along the same row. The speed at the moment the finger lifts decides: fast is a swipe, slow is a choice.</p></section><section id="limits" class="reveal"><h2><span class="num">06 / known limits</span>Known limits</h2>
+<ul><li>Skipping depends on the player. Some, including browsers, may ignore the request.</li>
+<li>It relies on private Apple frameworks, so a macOS update could break parts of it, and it cannot go on the Mac App Store.</li>
+<li>It is not notarized yet, so macOS asks for confirmation the first time it opens.</li>
+<li>Tested on one MacBook Pro with an M2 Pro.</li></ul></section><section id="docs" class="reveal"><h2><span class="num">07 / documentation</span>Documentation</h2>
+<h3>Install</h3>
+<ol><li>Download <code>EdgeSlide.dmg</code> from GitHub Releases and open it.</li>
+<li>Drag EdgeSlide into Applications and open it.</li>
+<li>If macOS blocks it, click Done, then use System Settings › Privacy &amp; Security › Open Anyway.</li></ol>
+<h3>Build from source</h3>
+<p>With Xcode's command line tools installed: <code>bash install.sh</code> builds and installs it, and <code>bash make-dmg.sh</code> makes the DMG.</p></section>
+    <a class="next-case" href="shopops-platform.html"><span><small>next case study</small><b>ShopOps Platform — Production DevOps Pipeline</b></span><span aria-hidden="true" style="font-size:28px;color:var(--accent)">→</span></a>
+  </div>
+</div>
+</main>
+<footer class="wrap footer">
+  <span>© <span data-year>2026</span> Zaid Muzaffar</span>
+  <span><a href="../index.html#map">system map</a> · <a href="https://github.com/zaidmuzaffar">github</a> · build: passing · status: 200 OK</span>
+</footer>
+<script src="../js/data.js"></script>
+<script src="../js/core/app.js"></script>
+<script src="../js/core/theme.js"></script>
+<script src="../js/core/render.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/core/features.js"></script>
+<script src="../js/core/palette.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -92,6 +92,7 @@ window.SITE = {
     { id: 'cloud', label: 'Cloud & DevOps' },
     { id: 'ai', label: 'AI' },
     { id: 'mobile', label: 'Mobile' },
+    { id: 'desktop', label: 'Desktop' },
     { id: 'web', label: 'Web' }
   ],
   projects: [
@@ -140,7 +141,17 @@ window.SITE = {
       ]
     },
     {
-      title: '"Mac" — Voice AI Assistant for macOS', status: 'build', statusText: 'IN BUILD', cats: ['ai'],
+      title: 'EdgeSlide — Trackpad Media Remote for Mac', status: 'live', statusText: 'RELEASED', cats: ['desktop'],
+      desc: 'A free, open-source menu bar app. Hold Option and a colourful copy of the trackpad appears on screen: slide for volume and brightness, swipe to skip, lift on a button to press it. Redesigned after the first version so it no longer needs the Accessibility permission.',
+      stack: 'Swift · SwiftUI · AppKit · Core Audio',
+      links: [
+        { label: 'Case study →', href: 'projects/edgeslide.html', main: true },
+        { label: 'Download for Mac ↓', href: 'https://github.com/zaidmuzaffar/EdgeSlide/releases/latest' },
+        { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/EdgeSlide' }
+      ]
+    },
+    {
+      title: '"Mac" — Voice AI Assistant for macOS', status: 'build', statusText: 'IN BUILD', cats: ['ai', 'desktop'],
       desc: 'An always-on assistant that wakes on its name, talks back in Urdu or English, and actually controls the laptop: WhatsApp messages, YouTube, screenshots, volume — with spoken confirmation before anything destructive.',
       stack: 'Python · Gemini Live API · Ollama (Qwen 2.5 14B) · macOS automation',
       links: [
