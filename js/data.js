@@ -141,13 +141,14 @@ window.SITE = {
       ]
     },
     {
-      title: 'EdgeSlide — Trackpad Media Remote for Mac', status: 'live', statusText: 'RELEASED', cats: ['desktop'],
-      desc: 'A free, open-source menu bar app. Hold Option and a colourful copy of the trackpad appears on screen: slide for volume and brightness, swipe to skip, lift on a button to press it. Redesigned after the first version so it no longer needs the Accessibility permission.',
-      stack: 'Swift · SwiftUI · AppKit · Core Audio',
+      title: 'EdgeSlide — Trackpad Media Remote for Mac', status: 'live', statusText: 'RELEASED', cats: ['desktop', 'cloud'],
+      desc: 'A free, open-source menu bar app. Hold Option and a colourful copy of the trackpad appears on screen: slide for volume and brightness, swipe to skip, lift on a button to press it. Redesigned after the first version so it no longer needs the Accessibility permission. GitHub Actions tests every push, and a version tag builds, verifies and publishes the DMG.',
+      stack: 'Swift · SwiftUI · AppKit · Core Audio · GitHub Actions',
       links: [
         { label: 'Case study →', href: 'projects/edgeslide.html', main: true },
         { label: 'Download for Mac ↓', href: 'https://github.com/zaidmuzaffar/EdgeSlide/releases/latest' },
-        { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/EdgeSlide' }
+        { label: 'Code ↗', href: 'https://github.com/zaidmuzaffar/EdgeSlide' },
+        { label: 'Pipeline runs ↗', href: 'https://github.com/zaidmuzaffar/EdgeSlide/actions' }
       ]
     },
     {

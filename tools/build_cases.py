@@ -633,8 +633,8 @@ EDGESLIDE = dict(
     h1='EdgeSlide<br><span style="color:var(--accent)">The trackpad as a media remote</span>',
     lead='A free macOS menu bar app. Hold the Option key and a colourful copy of the trackpad appears on screen, following your finger: slide for volume and brightness, swipe to skip, or lift on a button to press it.',
     meta=[('ROLE', 'Idea, product decisions, testing on real hardware'), ('PLATFORM', 'macOS 13 or later'),
-          ('BUILT WITH', 'Swift · SwiftUI, with AI-assisted coding'), ('RELEASE', 'DMG on GitHub · MIT licence')],
-    links=[btn('https://github.com/zaidmuzaffar/EdgeSlide/releases/latest', 'Download for Mac ↓', True), btn('https://github.com/zaidmuzaffar/EdgeSlide', 'Source code ↗')],
+          ('BUILT WITH', 'Swift · SwiftUI, with AI-assisted coding'), ('RELEASE', 'DMG on GitHub · automated pipeline')],
+    links=[btn('https://github.com/zaidmuzaffar/EdgeSlide/releases/latest', 'Download for Mac ↓', True), btn('https://github.com/zaidmuzaffar/EdgeSlide', 'Source code ↗'), btn('https://github.com/zaidmuzaffar/EdgeSlide/actions', 'Pipeline runs ↗')],
     next=('shopops-platform.html', 'ShopOps Platform — Production DevOps Pipeline'),
     sections=[
         ('idea', 'The idea', '''
@@ -667,6 +667,23 @@ EDGESLIDE = dict(
 <h3>A cursor that would not stay still</h3><p>macOS only lets the frontmost app lock the cursor, and a menu bar app never is. Pulling the cursor back after each move made it shake. The fix uses a side effect: after an app places the cursor, macOS briefly ignores mouse movement, so placing it on its own spot keeps it still.</p>
 <h3>Buttons at the rim</h3><p>Buttons at the very edge lit up but did not always respond. Presses and taps are now read from the trackpad itself instead of waiting for a click from macOS.</p>
 <h3>Swipe or selection?</h3><p>Both are one finger moving along the same row. The speed at the moment the finger lifts decides: fast is a swipe, slow is a choice.</p>'''),
+        ('pipeline', 'CI/CD pipeline', '''
+<p>Every push and every release runs on a clean Mac in GitHub Actions, so nothing depends on my own laptop.</p>
+<h3>Every push</h3>''' + flow([
+            ('Push', 'To the main branch'),
+            ('Test', '32 checks of the gesture and layout rules'),
+            ('Build', 'Apple Silicon and Intel'),
+        ]) + '''
+<h3>Every version tag</h3>''' + flow([
+            ('Tag', 'For example v2.6'),
+            ('Guard', 'Tag must match the app version'),
+            ('Test & build', 'Same checks, then the DMG'),
+            ('Verify', 'Open the DMG, check the signature'),
+            ('Publish', 'GitHub Release with a SHA-256 checksum'),
+        ]) + '''
+<ul><li><strong>Least privilege here too:</strong> the workflow can only read the code. Only the final publish job may change releases.</li>
+<li><strong>Rehearsals:</strong> the release can be run by hand to build and check the DMG without publishing it.</li>
+<li><strong>A real failure:</strong> the first rehearsal never started, because GitHub had no free Mac. Reading the error first showed that the code was fine and a re-run was enough.</li></ul>'''),
         ('limits', 'Known limits', '''
 <ul><li>Skipping depends on the player. Some, including browsers, may ignore the request.</li>
 <li>It relies on private Apple frameworks, so a macOS update could break parts of it, and it cannot go on the Mac App Store.</li>
